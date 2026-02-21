@@ -7,7 +7,7 @@
     "server": "tsx server/index.ts",
     "dev:all": "npm run server & npm run dev",
     "build": "next build",
-    "start": "next start",
+    "start": "tsx server/production.ts",
     "lint": "eslint"
   },
   "dependencies": {

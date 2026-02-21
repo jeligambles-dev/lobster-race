@@ -34,7 +34,10 @@ export default function RacePage() {
 
   // Fetch server wallet address
   useEffect(() => {
-    fetch('http://localhost:3001/api/server-wallet')
+    const baseUrl = process.env.NODE_ENV === 'production'
+      ? window.location.origin
+      : 'http://localhost:3001';
+    fetch(`${baseUrl}/api/server-wallet`)
       .then(res => res.json())
       .then(data => setServerWallet(data.publicKey))
       .catch(() => console.warn('Could not fetch server wallet'));

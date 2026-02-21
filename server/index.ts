@@ -10,7 +10,7 @@ const httpServer = createServer(app);
 
 const io = new Server(httpServer, {
   cors: {
-    origin: ['http://localhost:3000', 'http://localhost:3002'],
+    origin: '*',
     methods: ['GET', 'POST'],
   },
 });

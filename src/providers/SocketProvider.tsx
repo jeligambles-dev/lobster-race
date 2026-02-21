@@ -2,7 +2,6 @@
 
 import { FC, ReactNode, createContext, useContext, useEffect, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
-import { SERVER_PORT } from '@/lib/constants';
 
 interface SocketContextType {
   socket: Socket | null;
@@ -22,7 +21,12 @@ const SocketProvider: FC<Props> = ({ children }) => {
   const [connected, setConnected] = useState(false);
 
   useEffect(() => {
-    const s = io(`http://localhost:${SERVER_PORT}`, {
+    // In production, connect to same origin. In dev, connect to localhost:3001.
+    const url = process.env.NODE_ENV === 'production'
+      ? window.location.origin
+      : 'http://localhost:3001';
+
+    const s = io(url, {
       transports: ['websocket', 'polling'],
     });
 
