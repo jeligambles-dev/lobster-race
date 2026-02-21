@@ -165,7 +165,7 @@ nextApp.prepare().then(() => {
   }
 
   // Let Next.js handle all other routes
-  app.all('*', (req, res) => {
+  app.all('/{*path}', (req, res) => {
     return handle(req, res);
   });
 
